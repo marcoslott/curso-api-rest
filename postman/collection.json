@@ -1,0 +1,279 @@
+{
+	"info": {
+		"_postman_id": "0bb83968-b90c-437e-9c79-c2673c5900c2",
+		"name": "Gerenciador de viagens",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "30255759"
+	},
+	"item": [
+		{
+			"name": "Checagem da saúde da API",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{servidor}}/v1/status",
+					"host": [
+						"{{servidor}}"
+					],
+					"path": [
+						"v1",
+						"status"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Fazer login com Admin",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const resposta = pm.response.json();\r",
+							"pm.globals.set(\"token_admin\", resposta.data.token);"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"email\": \"admin@email.com\",\r\n  \"senha\": \"654321\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{servidor}}/v1/auth",
+					"host": [
+						"{{servidor}}"
+					],
+					"path": [
+						"v1",
+						"auth"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Fazer login com Usuário",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"const resposta = pm.response.json();\r",
+							"pm.globals.set(\"token_user\", resposta.data.token);"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"email\": \"usuario@email.com\",\r\n  \"senha\": \"123456\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{servidor}}/v1/auth",
+					"host": [
+						"{{servidor}}"
+					],
+					"path": [
+						"v1",
+						"auth"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Cadastrar viagem",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 201\", function () {\r",
+							"    pm.response.to.have.status(201);\r",
+							"});"
+						],
+						"type": "text/javascript"
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{token_admin}}",
+						"type": "default"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"acompanhante\": \"Mario\",\r\n  \"dataPartida\": \"2022-04-21\",\r\n  \"dataRetorno\": \"2022-05-21\",\r\n  \"localDeDestino\": \"Fortaleza\",\r\n  \"regiao\": \"Sul\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{servidor}}/v1/viagens",
+					"host": [
+						"{{servidor}}"
+					],
+					"path": [
+						"v1",
+						"viagens"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Retorna viagens",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{token_user}}",
+						"type": "default"
+					}
+				],
+				"url": {
+					"raw": "{{servidor}}/v1/viagens",
+					"host": [
+						"{{servidor}}"
+					],
+					"path": [
+						"v1",
+						"viagens"
+					],
+					"query": [
+						{
+							"key": "regiao",
+							"value": "Norte",
+							"disabled": true
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Retorna uma viagem",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{token_user}}",
+						"type": "default"
+					}
+				],
+				"url": {
+					"raw": "{{servidor}}/v1/viagens/1",
+					"host": [
+						"{{servidor}}"
+					],
+					"path": [
+						"v1",
+						"viagens",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Deleta uma viagem",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{token_admin}}",
+						"type": "default"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{servidor}}/v1/viagens/1",
+					"host": [
+						"{{servidor}}"
+					],
+					"path": [
+						"v1",
+						"viagens",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Altera uma viagem",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{token_admin}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"acompanhante\": \"Mario\",\r\n  \"dataPartida\": \"2022-04-21\",\r\n  \"dataRetorno\": \"2022-05-21\",\r\n  \"localDeDestino\": \"Fortaleza\",\r\n  \"regiao\": \"Sul\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{servidor}}/v1/viagens/5",
+					"host": [
+						"{{servidor}}"
+					],
+					"path": [
+						"v1",
+						"viagens",
+						"5"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
